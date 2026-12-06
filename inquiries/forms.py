@@ -28,7 +28,7 @@ class InquiryForm(forms.Form):
     message = forms.CharField(max_length=5000, widget=forms.Textarea)
     privacy_consent = forms.BooleanField(required=True)
     website = forms.CharField(required=False, widget=forms.HiddenInput)
-    submission_key = forms.UUIDField(required=False)
+    submission_key = forms.UUIDField(required=False, widget=forms.HiddenInput)
 
     def clean_full_name(self):
         return " ".join(self.cleaned_data["full_name"].split())

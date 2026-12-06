@@ -39,7 +39,21 @@ def service_request(request, service_type):
     if service_type not in FORM_CONFIG:
         raise Http404
     form_class, title, description = FORM_CONFIG[service_type]
-    form = form_class(request.POST or None, initial={"submission_key": uuid.uuid4()} if request.method == "GET" else None)
+    initial = {"submission_key": uuid.uuid4()}
+    topic = " ".join(request.GET.get("topic", "").split())[:160]
+    if topic:
+        for field in ("event_type", "trip_type", "travel_style", "support_service"):
+            if field in form_class.base_fields:
+                initial[field] = topic
+                break
+        else:
+            if "notes" in form_class.base_fields:
+                initial["notes"] = f"Service of interest: {topic}\n"
+    if service_type == "package":
+        initial["package"] = form_class.base_fields["package"].queryset.filter(
+            slug=request.GET.get("package", "")[:220]
+        ).first()
+    form = form_class(request.POST if request.method == "POST" else None, initial=initial)
     if request.method == "POST" and form.is_valid():
         try:
             service, _ = create_service_request(form=form, ip_address=request.META.get("REMOTE_ADDR", "unknown"))
@@ -65,9 +79,14 @@ def newsletter(request):
 
 
 def service_success(request, service_type):
-    title = dict((key, value[1]) for key, value in FORM_CONFIG.items()).get(service_type, "Your request")
-    return render(request, "website/service_success.html", {"title": title})
+    return render(request, "website/service_success.html", {
+        "title": "Your travel request has been received",
+        "message": "The Dede team will review your brief and contact you using the details you provided.",
+    })
 
 
 def newsletter_success(request):
-    return render(request, "website/service_success.html", {"title": "Newsletter subscription"})
+    return render(request, "website/service_success.html", {
+        "title": "Thanks for subscribing",
+        "message": "You signed up for travel ideas and updates from Dede Expeditions.",
+    })

@@ -1,45 +1,14 @@
 <div class="site-header-shell">
-  <div class="topbar">
-    <div class="wrap top-inner">
-      <div class="social">
-        <a href="https://web.facebook.com/dedeexpeditions/" aria-label="Facebook">f</a>
-        <a href="https://instagram.com/dedeexpeditions_" aria-label="Instagram">◎</a>
-        <a href="https://x.com/@ComeTravelKe" aria-label="Twitter">𝕏</a>
-        <a href="https://www.linkedin.com/company/come-travel-kenya/" aria-label="LinkedIn">in</a>
-      </div>
-      <div class="top-right">
-        <span class="clock" id="clock">◷ &nbsp;EAT</span>
-        <a href="tel:+254746910570">♧ &nbsp;+254 746 910 570</a>
-        <a href="mailto:info@dedeexpeditions.com">✉ &nbsp;info@dedeexpeditions.com</a>
-        <a href="https://dedeexpeditions.com/about">About</a>
-        <a href="https://dedeexpeditions.com/careers">Careers</a>
-        <a href="https://dedeexpeditions.com/services">Services</a>
-        <a href="https://dedeexpeditions.com/blog">Our Blog</a>
-      </div>
-    </div>
-  </div>
-  <header class="header">
-    <div class="wrap nav-inner">
-      <a class="brand" href="./"><span class="dede-mark" role="img" aria-label="Dede Expeditions logo"></span></a>
-      <nav class="desktop-nav" aria-label="Main navigation" id="desktopNav">
-        <a class="nav-link" href="/services/tours-safaris/">Tours and Safaris</a>
-        <a class="nav-link" href="/international-trips/">International Trips</a>
-        <a class="nav-link" href="/services/mice/">MICE &amp; Corporate Travel</a>
-        <a class="nav-link" href="/services/student-travel/">Student Travel</a>
-        <a class="nav-link" href="/services/support-services/">Travel Support</a>
-        <a class="nav-link" href="/about/">About</a>
-        <a class="nav-link" href="/services/">Services</a>
-      </nav>
-      <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" id="mobileToggle">☰</button>
-    </div>
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-      <a href="/services/tours-safaris/">Tours and Safaris</a>
-      <a href="/international-trips/">International Trips</a>
-      <a href="/services/mice/">MICE &amp; Corporate Travel</a>
-      <a href="/services/student-travel/">Student Travel</a>
-      <a href="/services/support-services/">Travel Support</a>
-      <a href="/about/">About</a>
-      <a href="/services/">Services</a>
-    </nav>
+  <div class="topbar"><div class="wrap top-inner"><div class="social" aria-label="Social links"><a href="https://web.facebook.com/dedeexpeditions/" aria-label="Facebook">f</a><a href="https://instagram.com/dedeexpeditions_" aria-label="Instagram">◎</a><a href="https://x.com/ComeTravelKE" aria-label="X">𝕏</a><a href="https://www.linkedin.com/company/come-travel-kenya/" aria-label="LinkedIn">in</a></div><div class="top-right"><span class="clock" id="clock">◷ &nbsp;EAT</span><a href="tel:+254746910570">♧ &nbsp;+254 746 910 570</a><a href="mailto:info@dedeexpeditions.com">✉ &nbsp;info@dedeexpeditions.com</a><a href="{% url 'about' %}">About</a><a href="{% url 'careers' %}">Careers</a><a href="{% url 'services' %}">Services</a><a href="{% url 'blog' %}">Our Blog</a></div></div></div>
+  <header class="header"><div class="wrap nav-inner"><a class="brand" href="{% url 'home' %}"><span class="dede-mark" role="img" aria-label="Dede Expeditions logo"></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation" id="desktopNav">
+      <div class="nav-group"><a class="nav-link" href="{% url 'tours_safaris' %}">Tours and Safaris <span class="chevron">⌄</span></a><div class="dropdown">{% for name, route, desc in nav_tours %}<a href="{% url route %}"><span class="menu-icon">◎</span><span><strong>{{ name }}</strong><small>{{ desc }}</small></span></a>{% endfor %}</div></div>
+      <div class="nav-group"><a class="nav-link" href="{% url 'international_trips' %}">International Trips <span class="chevron">⌄</span></a><div class="dropdown">{% for name, route, desc in nav_international %}<a href="{% url route %}"><span class="menu-icon">◎</span><span><strong>{{ name }}</strong><small>{{ desc }}</small></span></a>{% endfor %}</div></div>
+      <div class="nav-group"><a class="nav-link" href="{% url 'mice' %}">MICE &amp; Corporate Travel <span class="chevron">⌄</span></a><div class="dropdown">{% for name, route, desc in nav_mice %}<a href="{% url route %}"><span class="menu-icon">♧</span><span><strong>{{ name }}</strong><small>{{ desc }}</small></span></a>{% endfor %}</div></div>
+      <div class="nav-group"><a class="nav-link" href="{% url 'student_travel' %}">Student Travel <span class="chevron">⌄</span></a><div class="dropdown wide">{% for name, route, desc in nav_student %}<a href="{% url route %}"><span class="menu-icon">☆</span><span><strong>{{ name }}</strong><small>{{ desc }}</small></span></a>{% endfor %}</div></div>
+      <div class="nav-group"><a class="nav-link" href="{% url 'travel_support' %}">Travel Support <span class="chevron">⌄</span></a><div class="dropdown">{% for name, route, desc in nav_support %}<a href="{% url route %}"><span class="menu-icon">♧</span><span><strong>{{ name }}</strong><small>{{ desc }}</small></span></a>{% endfor %}</div></div>
+      <a class="nav-link" href="{% url 'about' %}">About</a><a class="nav-link" href="{% url 'services' %}">Services</a>
+    </nav><button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" id="mobileToggle">☰</button></div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"><a href="{% url 'tours_safaris' %}">Tours and Safaris</a>{% for name, route, desc in nav_tours %}<a class="mobile-sub-link" href="{% url route %}">{{ name }}<small>{{ desc }}</small></a>{% endfor %}<a href="{% url 'international_trips' %}">International Trips</a>{% for name, route, desc in nav_international %}<a class="mobile-sub-link" href="{% url route %}">{{ name }}<small>{{ desc }}</small></a>{% endfor %}<a href="{% url 'mice' %}">MICE &amp; Corporate Travel</a>{% for name, route, desc in nav_mice %}<a class="mobile-sub-link" href="{% url route %}">{{ name }}<small>{{ desc }}</small></a>{% endfor %}<a href="{% url 'student_travel' %}">Student Travel</a>{% for name, route, desc in nav_student %}<a class="mobile-sub-link" href="{% url route %}">{{ name }}<small>{{ desc }}</small></a>{% endfor %}<a href="{% url 'travel_support' %}">Travel Support</a>{% for name, route, desc in nav_support %}<a class="mobile-sub-link" href="{% url route %}">{{ name }}<small>{{ desc }}</small></a>{% endfor %}<a href="{% url 'about' %}">About</a><a href="{% url 'services' %}">Services</a><a href="{% url 'travel_agents' %}">Travel Agents</a><a href="{% url 'faq' %}">FAQ</a><a href="{% url 'contact' %}">Contact</a></nav>
   </header>
 </div>

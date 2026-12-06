@@ -1,0 +1,22 @@
+{% extends "website/base.html" %}
+{% block title %}Kenya Travel Planning Guides | Dede Journal{% endblock %}
+{% block meta_description %}Practical guides to planning a first Kenya safari, preparing a conference brief and travelling from Nairobi to the coast by SGR.{% endblock %}
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="content-page">
+  <section class="section warm"><div class="wrap section-heading">
+    <h1>Dede Journal</h1>
+    <p>Plan your first safari, brief your conference suppliers, or work out the journey from Nairobi to the coast by rail.</p>
+  </div></section>
+  <section class="section"><div class="wrap content-card-grid">
+    {% for slug, article in articles.items %}
+      <article class="content-card">
+        <h2>{{ article.0.title }}</h2>
+        <p>{{ article.0.description }}</p>
+        <a class="text-link" href="{% url 'journal_article' slug %}">Read the guide →</a>
+      </article>
+    {% endfor %}
+  </div></section>
+</main>
+{% include "website/partials/footer.html" %}
+{% endblock %}

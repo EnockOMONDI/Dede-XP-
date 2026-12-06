@@ -1,0 +1,147 @@
+body.interior {
+  --paper: #f8f4ec;
+  --wine: #270d05;
+  --brass: #97702b;
+  --line: #ded3c3;
+  --copy: #524a40;
+  color: var(--wine);
+}
+
+/* Keep the shared header's actual height in the normal document flow. */
+.interior .site-header-shell {
+  position: sticky;
+  top: 0;
+}
+
+.interior main {
+  background: #fffdf8;
+  min-height: 48vh;
+}
+
+.interior main .wrap { max-width: 1180px; }
+.interior main .section { padding-block: clamp(30px, 5vw, 68px); }
+.interior main .warm { background: var(--paper); }
+.interior main h1,
+.interior main h2 {
+  color: var(--wine);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.interior main h1 {
+  margin: .22em 0 .36em;
+  max-width: 24ch;
+  font-size: clamp(2.2rem, 4.8vw, 4.75rem);
+  letter-spacing: -.035em;
+}
+
+.interior main h2 { font-size: clamp(1.45rem, 2.6vw, 2.2rem); }
+.interior main p { line-height: 1.7; color: var(--copy); }
+.interior main .section-heading { text-align: left; margin-bottom: 0; }
+.interior main .section-heading p { margin-left: 0; max-width: 68ch; }
+.interior main .section-heading i { margin-left: 0; }
+.interior main .eyebrow { color: #745018; }
+.interior .breadcrumbs { padding-block: 16px; flex-wrap: wrap; }
+.interior .breadcrumbs a, .interior main .text-link { color: #6b4317; text-underline-offset: .22em; }
+.interior .breadcrumbs a:hover, .interior main .text-link:hover { text-decoration: underline; }
+.interior main a:focus-visible, .interior button:focus-visible { outline: 2px solid #b87e27; outline-offset: 4px; }
+.interior main .gradient-btn { white-space: normal; text-align: center; padding-block: 10px; }
+
+.interior-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 90px);
+  align-items: end;
+}
+
+.interior-hero-action { border-top: 1px solid var(--brass); padding-top: 16px; }
+.interior-hero-action p { margin: 0 0 16px; }
+.interior .content-intro { margin: 0; }
+.interior .interior-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+  gap: 20px clamp(24px, 6vw, 80px);
+}
+.interior-story > h2, .interior-story > .content-section-heading { margin: 0; }
+.interior-story > :nth-child(n+3) { grid-column: 1 / -1; width: 100%; max-width: none; }
+.interior .content-section + .content-section { border-top: 1px solid var(--line); }
+.interior .content-cta { background: var(--wine); }
+.interior main .content-card,
+.interior main .catalogue-card,
+.interior main .destination-card,
+.interior main .catalogue-empty,
+.interior main .package-aside,
+.interior main .itinerary-list article,
+.interior main .departure-grid article {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px #32170d0a;
+  overflow: hidden;
+}
+.interior main .content-card { min-height: 0; padding: clamp(18px, 3vw, 30px); }
+.interior main .content-card h2 { margin-top: 0; }
+.interior .catalogue-card img, .interior .destination-card img,
+.interior .experience-grid img, .interior .gallery-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+.interior .gallery-grid figure { margin: 0; overflow: hidden; border-radius: 12px; background: var(--paper); }
+.interior .gallery-grid figcaption { padding: 12px 16px; }
+.interior .catalogue-filters { border-radius: 12px; background: var(--paper); }
+.interior .catalogue-filters label { min-width: min(100%, 180px); }
+.interior .faq-list details { padding-inline: 12px; }
+.interior .faq-list summary { padding-right: 30px; }
+
+.interior .form-shell,
+.interior .section-page > .section > .wrap { max-width: 860px; }
+.interior .form-shell { padding-block: 0; }
+.interior .enquiry-form, .interior .dede-form {
+  max-width: none;
+  margin: 24px 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(16px, 4vw, 34px);
+  background: white;
+}
+.interior .enquiry-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+.interior .enquiry-form > :is(.form-errors, .checkbox-row, button),
+.interior .enquiry-form > .form-row:has(textarea) { grid-column: 1 / -1; }
+.interior .enquiry-form :is(input:not([type=checkbox]), select, textarea),
+.interior .dede-form :is(input:not([type=checkbox]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #b7a896;
+  border-radius: 6px;
+  font: inherit;
+}
+.interior .mobile-nav { overscroll-behavior: contain; }
+.interior .mobile-nav > .mobile-sub-link { display: block; overflow-wrap: anywhere; }
+.interior .desktop-nav .dropdown { max-height: calc(100dvh - 160px); overflow-y: auto; }
+.interior .desktop-nav .nav-group:nth-last-child(-n+4) .dropdown { left: auto; right: 0; }
+
+@media (1024px <= width <= 1180px) {
+  .interior .site-header-shell .brand { min-width: 0; flex: 0 0 auto; }
+  .interior .site-header-shell .nav-link { padding-inline: 6px; font-size: 11px; }
+  .interior .site-header-shell .top-right { gap: 9px; font-size: 11px; }
+  .interior .site-header-shell .social { gap: 12px; }
+}
+
+@media (max-width: 700px) {
+  .interior-hero-grid, .interior .interior-story, .interior .enquiry-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .interior main .wrap { width: calc(100% - 36px); }
+  .interior .mobile-nav { max-height: calc(100dvh - 80px); }
+}

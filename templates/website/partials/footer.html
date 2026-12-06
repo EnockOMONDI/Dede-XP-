@@ -14,8 +14,8 @@
         <a href="https://x.com/ComeTravelKE">𝕏</a>
       </div>
     </div>
-    <div><h4>Our Services</h4><ul id="footerServices"></ul></div>
-    <div><h4>Quick Links</h4><ul id="footerLinks"></ul></div>
+    <div><h4>Our Services</h4><ul><li><a href="{% url 'services' %}">All services</a></li><li><a href="{% url 'mice' %}">MICE &amp; Corporate Travel</a></li><li><a href="{% url 'tours_safaris' %}">Tours and Safaris</a></li><li><a href="{% url 'travel_support' %}">Travel Support</a></li><li><a href="{% url 'student_travel' %}">Student Travel</a></li></ul></div>
+    <div><h4>Quick Links</h4><ul><li><a href="{% url 'about' %}">About Dede</a></li><li><a href="{% url 'travel_agents' %}">Travel Agents Hub</a></li><li><a href="{% url 'careers' %}">Careers</a></li><li><a href="{% url 'blog' %}">Our Blog</a></li><li><a href="{% url 'faq' %}">FAQ</a></li><li><a href="{% url 'experiences' %}">Experiences</a></li><li><a href="{% url 'contact' %}">Contact</a></li></ul></div>
     <div class="footer-contact">
       <h4>Contact Us</h4>
       <b>Location</b><p>Rosslyn Riviera Mall<br>2nd Floor Unit 205<br>Limuru Road, Nairobi Kenya</p>
@@ -24,11 +24,11 @@
       <b>Working Hours</b><p>Monday–Sunday | 24-hour support by arrangement</p>
       <h4>Stay Updated</h4>
       <p>Subscribe to our newsletter for travel tips, exclusive deals, and the latest updates</p>
-      <div class="subscribe"><input type="email" placeholder="Enter your email" aria-label="Enter your email"><button>SUBSCRIBE</button></div>
-      <small>We respect your privacy. <a href="https://dedeexpeditions.com/unsubscribe">Unsubscribe</a> at any time.</small>
+      <form class="subscribe" action="{% url 'newsletter_subscribe' %}" method="post">{% csrf_token %}<input type="hidden" name="privacy_consent" value="on"><input type="email" name="email" placeholder="Enter your email" aria-label="Enter your email" required><button type="submit">SUBSCRIBE</button></form>
+      <small>We respect your privacy. Read our <a href="{% url 'faq' %}">travel FAQ</a> before subscribing.</small>
     </div>
   </div>
-  <div class="footer-bottom"><div class="wrap"><span>© 2026 Dede Expeditions Limited. All rights reserved.</span><span><a href="https://dedeexpeditions.com/terms-and-conditions">Terms</a> &nbsp;&nbsp; <a href="https://dedeexpeditions.com/privacy-policy">Privacy</a></span></div></div>
+  <div class="footer-bottom"><div class="wrap"><span>© 2026 Dede Expeditions Limited. All rights reserved.</span><span><a href="{% url 'faq' %}">Travel information</a> &nbsp;&nbsp; <a href="{% url 'contact' %}">Contact</a></span></div></div>
 </footer>
-<a class="enquire" href="https://dedeexpeditions.com/contact">ENQUIRE</a>
+<a class="enquire" href="{% url 'contact' %}">ENQUIRE</a>
 <a class="whatsapp" href="https://wa.me/254746910570" aria-label="WhatsApp">◉<b>1</b></a>

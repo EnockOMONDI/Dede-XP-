@@ -1,6 +1,7 @@
 {% extends "website/base.html" %}
 
 {% block title %}{{ page_title }} | Dede Expeditions{% endblock %}
+{% block meta_description %}{{ description|default:page_title|striptags|truncatechars:155 }}{% endblock %}
 
 {% block content %}
 {% include "website/partials/header.html" %}
@@ -10,20 +11,34 @@
       <small class="eyebrow">{{ eyebrow }}</small>
       <h1>{{ page_title }}</h1>
       <i></i>
-      <p>{{ description }}</p>
+      {% if description %}<p>{{ description }}</p>{% endif %}
     </div>
   </section>
+  {% if planning_links %}
+    <section class="section"><div class="wrap">
+      <div class="content-section-heading"><h2>Choose how to travel</h2><p>{{ guide }}</p></div>
+      <div class="content-card-grid">
+        {% for title, route, detail in planning_links %}
+          <article class="content-card"><h3>{{ title }}</h3><p>{{ detail }}</p><a class="text-link" href="{% url route %}">Explore {{ title }} →</a></article>
+        {% endfor %}
+      </div>
+    </div></section>
+  {% endif %}
   <section class="section catalogue-section">
     <div class="wrap">
       <form class="catalogue-filters" method="get">
         <label>Search <input type="search" name="q" value="{{ query }}" placeholder="Search journeys"></label>
-        <label>Collection <select name="collection"><option value="">All collections</option>{% for item in collections %}<option value="{{ item.slug }}" {% if selected_collection.slug == item.slug %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></label>
+        {% if request.resolver_match.url_name != 'collection_detail' %}
+          <label>Collection <select name="collection"><option value="">All collections</option>{% for item in collections %}<option value="{{ item.slug }}" {% if selected_collection.slug == item.slug %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></label>
+        {% endif %}
+        <label>Category <select name="category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item.slug }}" {% if filters.category == item.slug %}selected{% endif %}>{{ item.name }}</option>{% endfor %}</select></label>
+        {% if selected_destination %}<input type="hidden" name="destination" value="{{ selected_destination.slug }}">{% endif %}
         <button class="gradient-btn" type="submit">FILTER</button>
       </form>
       <div class="catalogue-grid">
         {% for package in packages %}
         <article class="catalogue-card">
-          {% if package.featured_media %}<img src="{{ package.featured_media.public_url }}" alt="{{ package.featured_media.alt_text|default:package.name }}" loading="lazy">{% else %}<div class="catalogue-card-placeholder">Dede Expeditions</div>{% endif %}
+          {% if package.featured_media.public_url %}<img src="{{ package.featured_media.public_url }}" alt="{{ package.featured_media.alt_text|default:package.name }}" loading="lazy">{% endif %}
           <div class="catalogue-card-body">
             <small>{{ package.get_region_display }} · {{ package.duration_days }} days</small>
             <h2>{{ package.name }}</h2>
@@ -32,10 +47,14 @@
           </div>
         </article>
         {% empty %}
-        <div class="catalogue-empty"><h2>Journeys are being prepared</h2><p>No published packages match this selection yet. Speak to our team and we will design the right journey for you.</p><a class="gradient-btn" href="{% url 'contact' %}">PLAN A JOURNEY</a></div>
+        <div class="catalogue-empty">
+          {% if query or filters.collection or filters.category or selected_destination %}<h2>No journeys match your filters</h2><p>Clear your search or try a different collection or category.</p><a class="text-link" href="{{ request.path }}">Clear filters</a>
+          {% else %}<h2>Ask for an itinerary</h2><p>Share your proposed dates, party size and budget so we can discuss suitable options.</p>{% endif %}
+          <a class="gradient-btn" href="{% url 'service_request' 'quote' %}">Request a travel quote</a>
+        </div>
         {% endfor %}
       </div>
-      {% if page_obj.paginator.num_pages > 1 %}<nav class="catalogue-pagination" aria-label="Package pages">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next →</a>{% endif %}</nav>{% endif %}
+      {% if page_obj.paginator.num_pages > 1 %}<nav class="catalogue-pagination" aria-label="Package pages">{% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">← Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">Next →</a>{% endif %}</nav>{% endif %}
     </div>
   </section>
 </main>

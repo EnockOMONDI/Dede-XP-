@@ -5,11 +5,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Dede Expeditions | Kenya DMC for Safaris, MICE & Logistics{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Dede Expeditions is a Kenya-based DMC for safaris, MICE programmes, student travel and dependable travel support.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ page.meta_title|default:'Dede Expeditions | Kenya DMC for Safaris, MICE & Logistics' }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ page.meta_description|default:'Plan meaningful journeys and well-run programmes in Kenya with Dede Expeditions.' }}{% endblock %}">
+  <meta property="og:type" content="website">
   <link rel="icon" href="{% static 'website/assets/dede-logo.png' %}">
   <link rel="stylesheet" href="{% static 'website/styles.css' %}?v=20261206">
+  {% if request.resolver_match.url_name != 'home' %}
+    <link rel="stylesheet" href="{% static 'website/interior.css' %}">
+    <script src="{% static 'website/interior.js' %}" defer></script>
+  {% endif %}
   {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body{% if request.resolver_match.url_name != 'home' %} class="interior"{% endif %}>
   {% block content %}{% endblock %}
   {% block extra_scripts %}{% endblock %}
 </body>

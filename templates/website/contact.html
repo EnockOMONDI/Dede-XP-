@@ -1,6 +1,7 @@
 {% extends "website/base.html" %}
 
 {% block title %}Contact Dede Expeditions{% endblock %}
+{% block meta_description %}Ask Dede Expeditions about a Kenya safari, corporate event, school programme or travel logistics. Find direct phone and email contact details.{% endblock %}
 
 {% block content %}
 {% include "website/partials/header.html" %}
@@ -10,7 +11,8 @@
       <small class="eyebrow">GET IN TOUCH</small>
       <h1>Plan your experience</h1>
       <i></i>
-      <p>Tell us what you are planning and the Dede team will help shape the next step.</p>
+      <p>Tell us the kind of trip or programme you need, who is travelling and how flexible your dates are. Include any services you already booked and the parts you want us to coordinate.</p>
+      <p>For a venue, school, safari or logistics proposal, include a working budget and the decisions you need to make first. Use the message for general requirements and keep passport scans and sensitive records out of the initial enquiry.</p>
       <form method="post" novalidate class="enquiry-form">
         {% csrf_token %}
         {{ form.submission_key }}
@@ -34,7 +36,7 @@
         <div class="form-row checkbox-row">{{ form.privacy_consent }}<label for="id_privacy_consent">I agree that Dede may use these details to respond to my enquiry.</label>{{ form.privacy_consent.errors }}</div>
         <button class="gradient-btn" type="submit">SEND ENQUIRY</button>
       </form>
-      <p>Prefer to speak directly? <a href="tel:+254746910570">+254 746 910 570</a></p>
+      <p>Call <a class="text-link" href="tel:+254746910570">+254 746 910 570</a> or email <a class="text-link" href="mailto:info@dedeexpeditions.com">info@dedeexpeditions.com</a>.</p>
     </div>
   </section>
 </main>
