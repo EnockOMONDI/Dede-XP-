@@ -12,7 +12,8 @@ This audit covers the isolated copy of the existing static frontend. No source c
 - Current implementation: static HTML, CSS, and JavaScript
 - Local command used by the original project: `python3 -m http.server 8765`
 - Current page entry point: `index.html`
-- No Django project, migrations, database connection, or backend routes exist yet
+- Standard Django project scaffold now exists in `config/` with `manage.py`.
+- No Django apps, migrations, database connection, or backend routes exist yet
 
 ## Current file structure
 
@@ -28,6 +29,8 @@ README.md
 ```
 
 The new workspace also contains the setup files created for this migration: `.gitignore`, `.env.example`, `requirements/base.txt`, `PROJECT_PLAN.md`, and this audit.
+
+The Django scaffold is intentionally limited to the standard project files. Myriad-style apps and settings will be designed and created only in Phase 2 after review.
 
 ## Frontend composition
 
