@@ -59,6 +59,8 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "anymail",
+    "inquiries",
+    "notifications",
     "website",
 ]
 
@@ -171,6 +173,9 @@ if PRODUCTION:
 ENQUIRY_IP_LIMIT = int(os.getenv("ENQUIRY_IP_LIMIT", "20"))
 ENQUIRY_EMAIL_LIMIT = int(os.getenv("ENQUIRY_EMAIL_LIMIT", "5"))
 TRUSTED_CLIENT_IP_HEADER = os.getenv("TRUSTED_CLIENT_IP_HEADER", "")
+INTERNAL_WORKER_TOKEN = os.getenv("INTERNAL_WORKER_TOKEN", "")
+CLOUDFLARE_EMAIL_WORKER_URL = os.getenv("CLOUDFLARE_EMAIL_WORKER_URL", "")
+CLOUDFLARE_WORKER_TOKEN = os.getenv("CLOUDFLARE_WORKER_TOKEN", "")
 OUTBOX_MAX_ATTEMPTS = 6
 OUTBOX_LEASE_SECONDS = 300
 

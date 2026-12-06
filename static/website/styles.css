@@ -53,6 +53,20 @@ footer h4{color:#FFDD02}
 .header.scrolled{background:transparent}
 @media(max-width:1023px){.mobile-nav{background:#270d05}}
 
+/* Phase 8 enquiry form: readable, keyboard-friendly controls inside the existing visual system. */
+.enquiry-form{max-width:760px;margin:38px auto 30px;text-align:left;background:#fff;padding:30px;box-shadow:0 4px 12px #0001;border-top:3px solid var(--orange)}
+.enquiry-form .form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:15px}
+.enquiry-form label{font-size:12px;font-weight:700;color:#40533c}
+.enquiry-form input,.enquiry-form select,.enquiry-form textarea{width:100%;border:1px solid #d9dfda;border-radius:4px;padding:11px 12px;color:#303b2d;background:#fff}
+.enquiry-form textarea{min-height:130px;resize:vertical}
+.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus{outline:2px solid #ffdd02;outline-offset:1px}
+.enquiry-form .checkbox-row{display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:start}
+.enquiry-form .checkbox-row input{width:auto;margin-top:3px}
+.enquiry-form .checkbox-row label{font-weight:500;line-height:1.45}
+.enquiry-form .errorlist{list-style:none;padding:0;margin:0;color:#a40000;font-size:12px}
+.form-errors{background:#fff0f0;color:#8b0000;border:1px solid #e4aaaa;padding:10px 12px;margin-bottom:15px}
+@media(max-width:700px){.enquiry-form{padding:20px 16px}.enquiry-form .gradient-btn{width:100%}}
+
 @font-face{font-family:OrangeAvenue;src:url('assets/OrangeAvenueDEMO-Regular.otf?v=1') format('opentype');font-weight:400;font-style:normal;font-display:swap}
 .hero h1{font-family:OrangeAvenue,Pacifico,cursive;font-weight:400}
 .hero-content>small{display:none}

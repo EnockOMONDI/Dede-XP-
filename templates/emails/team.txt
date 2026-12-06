@@ -1,0 +1,12 @@
+New Dede Expeditions enquiry
+
+Reference: {{ inquiry.reference }}
+Name: {{ inquiry.full_name }}
+Email: {{ inquiry.email }}
+Phone: {{ inquiry.phone|default:"Not supplied" }}
+Type: {{ inquiry.get_kind_display }}
+Interest: {{ inquiry.selected_interest|default:"Not supplied" }}
+Destination: {{ inquiry.destination|default:"Not supplied" }}
+
+Message:
+{{ inquiry.message }}
