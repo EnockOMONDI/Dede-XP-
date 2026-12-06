@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "anymail",
     "inquiries",
     "notifications",
+    "travel",
     "website",
 ]
 
