@@ -11,8 +11,30 @@
       <h1>Plan your experience</h1>
       <i></i>
       <p>Tell us what you are planning and the Dede team will help shape the next step.</p>
-      <p>Contact forms will be connected to the secure enquiry workflow in the next backend phase.</p>
-      <a class="gradient-btn" href="tel:+254746910570">CALL +254 746 910 570</a>
+      <form method="post" novalidate class="enquiry-form">
+        {% csrf_token %}
+        {{ form.submission_key }}
+        {{ form.website }}
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="form-row"><label for="id_full_name">Full name</label>{{ form.full_name }}{{ form.full_name.errors }}</div>
+        <div class="form-row"><label for="id_email">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+        <div class="form-row"><label for="id_phone">Phone</label>{{ form.phone }}{{ form.phone.errors }}</div>
+        <div class="form-row"><label for="id_organization">Company, school, or organisation</label>{{ form.organization }}{{ form.organization.errors }}</div>
+        <div class="form-row"><label for="id_kind">What can we help with?</label>{{ form.kind }}{{ form.kind.errors }}</div>
+        <div class="form-row"><label for="id_selected_interest">Service or experience</label>{{ form.selected_interest }}{{ form.selected_interest.errors }}</div>
+        <div class="form-row"><label for="id_destination">Destination</label>{{ form.destination }}{{ form.destination.errors }}</div>
+        <div class="form-row"><label for="id_origin">Starting point</label>{{ form.origin }}{{ form.origin.errors }}</div>
+        <div class="form-row"><label for="id_start_date">Start date</label>{{ form.start_date }}{{ form.start_date.errors }}</div>
+        <div class="form-row"><label for="id_end_date">End date</label>{{ form.end_date }}{{ form.end_date.errors }}</div>
+        <div class="form-row"><label for="id_adults">Adults</label>{{ form.adults }}{{ form.adults.errors }}</div>
+        <div class="form-row"><label for="id_children">Children</label>{{ form.children }}{{ form.children.errors }}</div>
+        <div class="form-row"><label for="id_rooms">Rooms</label>{{ form.rooms }}{{ form.rooms.errors }}</div>
+        <div class="form-row"><label for="id_budget">Budget</label>{{ form.budget }}{{ form.budget.errors }}</div>
+        <div class="form-row"><label for="id_message">Tell us about your plans</label>{{ form.message }}{{ form.message.errors }}</div>
+        <div class="form-row checkbox-row">{{ form.privacy_consent }}<label for="id_privacy_consent">I agree that Dede may use these details to respond to my enquiry.</label>{{ form.privacy_consent.errors }}</div>
+        <button class="gradient-btn" type="submit">SEND ENQUIRY</button>
+      </form>
+      <p>Prefer to speak directly? <a href="tel:+254746910570">+254 746 910 570</a></p>
     </div>
   </section>
 </main>

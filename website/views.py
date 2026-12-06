@@ -1,7 +1,12 @@
 """Public website routes for the first server-rendered Dede release."""
 
-from django.shortcuts import render
+import uuid
 
+from django.conf import settings
+from django.shortcuts import redirect, render
+
+from inquiries.forms import InquiryForm
+from inquiries.services import IdempotencyConflict, RateLimited, create_inquiry
 
 PAGE_CONTENT = {
     "about": {
@@ -146,7 +151,24 @@ def faq(request):
 
 
 def contact(request):
-    return render(request, "website/contact.html")
+    if request.method == "POST":
+        form = InquiryForm(request.POST)
+        if form.is_valid():
+            try:
+                create_inquiry(
+                    data=form.inquiry_data(),
+                    submission_key=form.cleaned_data["submission_key"],
+                    ip_address=request.META.get("REMOTE_ADDR", "unknown"),
+                )
+            except RateLimited:
+                form.add_error(None, "Please wait before sending another enquiry.")
+            except IdempotencyConflict:
+                form.add_error(None, "This submission reference was already used for different details.")
+            else:
+                return redirect("enquiry_success")
+    else:
+        form = InquiryForm(initial={"submission_key": uuid.uuid4()})
+    return render(request, "website/contact.html", {"form": form})
 
 
 def enquiry_success(request):
