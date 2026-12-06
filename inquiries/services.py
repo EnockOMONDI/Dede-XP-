@@ -8,6 +8,8 @@ from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.db.models import F
 
+from notifications.services import queue_inquiry_emails
+
 from .models import Inquiry, InquiryEvent, RateBucket, SubmissionKey
 
 
@@ -58,6 +60,7 @@ def create_inquiry(*, data, submission_key, ip_address):
     check_limits(ip_address=ip_address, email=data["email"])
     inquiry = Inquiry.objects.create(**data)
     InquiryEvent.objects.create(to_status=Inquiry.Status.NEW, inquiry=inquiry)
+    queue_inquiry_emails(inquiry)
     submission.inquiry = inquiry
     submission.save(update_fields=["inquiry"])
     return inquiry, True

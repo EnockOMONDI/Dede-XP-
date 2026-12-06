@@ -1,0 +1,11 @@
+name = "dede-email-outbox"
+main = "src/index.js"
+compatibility_date = "2026-12-06"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+# Replace this with the deployed HTTPS endpoint before publishing.
+DJANGO_EMAIL_WORKER_URL = "https://replace-with-dede-host.example/internal/email-worker/process"
+

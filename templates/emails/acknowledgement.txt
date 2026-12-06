@@ -1,0 +1,8 @@
+Hello {{ inquiry.full_name }},
+
+Thank you for contacting Dede Expeditions. We received your enquiry and our team will review it shortly.
+
+Your enquiry reference is {{ inquiry.reference }}.
+
+Experience with a difference,
+Dede Expeditions

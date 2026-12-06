@@ -1,0 +1,10 @@
+<h2>New Dede Expeditions enquiry</h2>
+<p><strong>Reference:</strong> {{ inquiry.reference }}</p>
+<p><strong>Name:</strong> {{ inquiry.full_name }}</p>
+<p><strong>Email:</strong> {{ inquiry.email }}</p>
+<p><strong>Phone:</strong> {{ inquiry.phone|default:"Not supplied" }}</p>
+<p><strong>Type:</strong> {{ inquiry.get_kind_display }}</p>
+<p><strong>Interest:</strong> {{ inquiry.selected_interest|default:"Not supplied" }}</p>
+<p><strong>Destination:</strong> {{ inquiry.destination|default:"Not supplied" }}</p>
+<p><strong>Message:</strong></p>
+<p>{{ inquiry.message|linebreaksbr }}</p>
