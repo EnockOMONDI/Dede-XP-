@@ -1,5 +1,8 @@
 # Version family follows the audited Myriad architecture.
 Django>=5.2,<5.3
-dj-database-url>=2.3,<3
+dj-database-url>=3,<4
 psycopg[binary]>=3.2,<4
-python-dotenv>=1.0,<2
+gunicorn>=23,<26
+whitenoise[brotli]>=6.9,<7
+django-anymail[resend]>=13,<15
+python-dotenv>=1.1,<2
