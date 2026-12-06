@@ -12,8 +12,8 @@ class MediaAsset(models.Model):
         UPLOADCARE = "uploadcare", "Uploadcare"
 
     provider = models.CharField(max_length=20, choices=Provider.choices, default=Provider.UPLOADCARE)
-    file_id = models.CharField(max_length=120, unique=True)
-    cdn_url = models.URLField(max_length=500)
+    file_id = models.CharField(max_length=120, unique=True, null=True, blank=True)
+    cdn_url = models.URLField(max_length=500, blank=True)
     uploadcare_image = UploadcareImageField(
         blank=True,
         null=True,
@@ -29,7 +29,7 @@ class MediaAsset(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return self.alt_text or self.file_id
+        return self.alt_text or self.file_id or self.cdn_url or "Unassigned media"
 
     @property
     def public_url(self):

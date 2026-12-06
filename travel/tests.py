@@ -113,3 +113,9 @@ class CatalogueModelTests(TestCase):
         )
         self.assertEqual(media.public_url, "https://ucarecdn.com/local-test-file/")
         self.assertFalse(media.uploadcare_image)
+
+    def test_catalogue_models_are_registered_in_unfold_admin(self):
+        from django.contrib import admin
+
+        for model_name in ("package", "destination", "travelcollection", "packagecategory", "itinerary", "serviceoffering", "experience"):
+            self.assertIn(model_name, {model._meta.model_name for model in admin.site._registry})
