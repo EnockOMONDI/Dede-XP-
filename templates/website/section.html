@@ -1,0 +1,20 @@
+{% extends "website/base.html" %}
+
+{% block title %}{{ page.title }} | Dede Expeditions{% endblock %}
+
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="section-page">
+  <section class="section warm">
+    <div class="wrap section-heading">
+      <small class="eyebrow">{{ page.eyebrow }}</small>
+      <h1>{{ page.title }}</h1>
+      <i></i>
+      <p>{{ page.intro }}</p>
+      <p>{{ page.body }}</p>
+      <a class="gradient-btn" href="{% url 'contact' %}">START A CONVERSATION</a>
+    </div>
+  </section>
+</main>
+{% include "website/partials/footer.html" %}
+{% endblock %}
