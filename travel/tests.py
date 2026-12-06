@@ -7,6 +7,7 @@ from .models import (
     Destination,
     Itinerary,
     ItineraryDay,
+    MediaAsset,
     Package,
     PackageCategory,
     PackageDeparture,
@@ -103,3 +104,12 @@ class CatalogueModelTests(TestCase):
         duplicate = ItineraryDay(itinerary=itinerary, day_number=1, title="Duplicate")
         with self.assertRaises(ValidationError):
             duplicate.validate_constraints()
+
+    def test_media_asset_uses_provider_neutral_fallback_without_credentials(self):
+        media = MediaAsset.objects.create(
+            file_id="local-test-file",
+            cdn_url="https://ucarecdn.com/local-test-file/",
+            alt_text="Maasai Mara landscape",
+        )
+        self.assertEqual(media.public_url, "https://ucarecdn.com/local-test-file/")
+        self.assertFalse(media.uploadcare_image)

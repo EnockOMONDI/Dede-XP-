@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "anymail",
+    "pyuploadcare.dj",
     "inquiries",
     "notifications",
     "travel",
@@ -73,6 +74,20 @@ UNFOLD = {
     "SITE_URL": "/",
     "SITE_SYMBOL": "travel_explore",
     "SHOW_LANGUAGES": False,
+}
+
+# The SDK requires non-empty values during app import. These placeholders are
+# intentionally unusable and are replaced by real environment secrets in production.
+UPLOADCARE_PUBLIC_KEY = os.getenv("UPLOADCARE_PUBLIC_KEY") or "local-development-placeholder"
+UPLOADCARE_SECRET_KEY = os.getenv("UPLOADCARE_SECRET_KEY") or "local-development-placeholder"
+if PRODUCTION and (
+    UPLOADCARE_PUBLIC_KEY == "local-development-placeholder"
+    or UPLOADCARE_SECRET_KEY == "local-development-placeholder"
+):
+    raise ImproperlyConfigured("Production requires UPLOADCARE_PUBLIC_KEY and UPLOADCARE_SECRET_KEY.")
+UPLOADCARE = {
+    "pub_key": UPLOADCARE_PUBLIC_KEY,
+    "secret": UPLOADCARE_SECRET_KEY,
 }
 
 MIDDLEWARE = [

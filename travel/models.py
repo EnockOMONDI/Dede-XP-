@@ -2,10 +2,11 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import F, Q
 from django.urls import reverse
+from pyuploadcare.dj.models import ImageField as UploadcareImageField
 
 
 class MediaAsset(models.Model):
-    """Provider-neutral media record; Uploadcare integration is added in Phase 12."""
+    """Media record with Uploadcare as the first supported provider."""
 
     class Provider(models.TextChoices):
         UPLOADCARE = "uploadcare", "Uploadcare"
@@ -13,6 +14,12 @@ class MediaAsset(models.Model):
     provider = models.CharField(max_length=20, choices=Provider.choices, default=Provider.UPLOADCARE)
     file_id = models.CharField(max_length=120, unique=True)
     cdn_url = models.URLField(max_length=500)
+    uploadcare_image = UploadcareImageField(
+        blank=True,
+        null=True,
+        manual_crop="16:9,4:3,3:2,1:1,4:5,9:16",
+        help_text="Upload a Dede image through Uploadcare. The CDN reference is kept for public rendering.",
+    )
     alt_text = models.CharField(max_length=255, blank=True)
     width = models.PositiveIntegerField(null=True, blank=True)
     height = models.PositiveIntegerField(null=True, blank=True)
@@ -23,6 +30,14 @@ class MediaAsset(models.Model):
 
     def __str__(self):
         return self.alt_text or self.file_id
+
+    @property
+    def public_url(self):
+        """Prefer the Uploadcare CDN URL, then retain the provider-neutral URL fallback."""
+
+        if self.uploadcare_image:
+            return self.uploadcare_image.cdn_url
+        return self.cdn_url
 
 
 class Destination(models.Model):
