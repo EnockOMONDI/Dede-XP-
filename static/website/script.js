@@ -1,4 +1,5 @@
-const base='https://dedeexpeditions.com';
+// Internal routes are now served by Django; absolute URLs remain external.
+const base='';
 const img=(id,name)=>`https://cdn.sanity.io/images/3869co45/production/${id}-${name}`;
 const image={tembea:img('62fad1df5858b5a34a8e4166596bb134748bd214','1384x1040.jpg'),signature:img('8733f19609132b2e8b3fa5713c788b01afa45c78','1384x1040.jpg'),family:img('bdc571843641c8d55cfcd21e0f47a5d33aee5902','1600x1200.jpg'),senior:img('2cca072f3465b62e9bffaeecc6ab60ea637889b0','1600x1200.jpg'),coast:img('12fd0beafa02b975c3e66865b22970252a248206','1200x1200.jpg'),human:img('12fd0beafa02b975c3e66865b22970252a248206','1200x1200.jpg'),why:img('7ec93a3eac947ca3a975db40da803049b68c44d2','1536x1024.png'),tosk:img('91f17651eb7d0ae28e62a571126a15ef294f9ec3','675x477.png'),dta:img('05498ac237fc9110e9c9cd355aede96c53fece9b','500x500.png'),akbe:img('56fa60acb3f7e9a663493c93eb9a5546dd023b22','150x85.png'),tra:img('49e33553cd5d5b5771f4633a0a57c0fdc90f5e75','584x204.png'),ungm:img('b398cf3e409fa5c704ffd5310ec9e8b6dbe30167','326x116.png')};
 const nav=[

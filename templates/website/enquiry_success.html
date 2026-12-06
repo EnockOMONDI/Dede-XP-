@@ -1,0 +1,19 @@
+{% extends "website/base.html" %}
+
+{% block title %}Enquiry received | Dede Expeditions{% endblock %}
+
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="section-page">
+  <section class="section warm">
+    <div class="wrap section-heading">
+      <small class="eyebrow">THANK YOU</small>
+      <h1>Your enquiry has been received</h1>
+      <i></i>
+      <p>The enquiry workflow will provide a reference and email acknowledgement once the inquiries and notifications apps are connected.</p>
+      <a class="gradient-btn" href="{% url 'home' %}">RETURN HOME</a>
+    </div>
+  </section>
+</main>
+{% include "website/partials/footer.html" %}
+{% endblock %}
