@@ -24,16 +24,40 @@ media/
 *.key
 secrets/
 
-# Editors and operating-system files
-.DS_Store
+# Documentation and local planning files
+# Markdown is intentionally kept locally and is not part of the runtime release.
+*.md
+docs/
+notes/
+
+# Local tooling and generated project metadata
+.python-version
+.direnv/
+.venv/
 .idea/
 .vscode/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local server, browser, and temporary artefacts
+screenshots/
+*.png.tmp
+*.jpg.tmp
+*.webp.tmp
+*.tmp
+*.bak
+*.orig
 *.swp
 
+# Editors and operating-system files
+.DS_Store
+
 # Test and coverage output
-.pytest_cache/
-.coverage
-htmlcov/
 .tox/
 
 # Build artefacts
