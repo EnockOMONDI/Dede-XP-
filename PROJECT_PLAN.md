@@ -90,3 +90,9 @@ Provide the final architecture, model diagram, environment checklist, Supabase m
 ## Approval gates
 
 The next phase starts only after the owner reviews the completed phase and explicitly authorizes continuation.
+
+## Current status
+
+- Phase 1: complete — frontend audit and conversion map
+- Phase 2: complete — Myriad architecture confirmed and mapped to Dede
+- Phase 3: awaiting approval — Dede domain-model design
