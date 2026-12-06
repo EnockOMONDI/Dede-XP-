@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dede Expeditions | Kenya DMC for Safaris, MICE & Logistics{% endblock %}</title>
+  <link rel="icon" href="{% static 'website/assets/dede-logo.png' %}">
+  <link rel="stylesheet" href="{% static 'website/styles.css' %}?v=20261206">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  {% block content %}{% endblock %}
+  <script src="{% static 'website/script.js' %}?v=20261206"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
