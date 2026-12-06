@@ -2,7 +2,7 @@
 
 This is the isolated migration workspace for converting the Dede Expeditions static frontend into a Django application following the audited Myriad architecture.
 
-Current status: Phase 2 architecture confirmation complete. The standard Django project scaffold exists; no Dede apps, models, migrations, database connection, or email integration have been started.
+Current status: Phase 3 domain-model design complete. The standard Django project scaffold exists; no Dede apps, models, migrations, database connection, or email integration have been started.
 
 ## Local setup
 
@@ -20,5 +20,6 @@ Copy `.env.example` to `.env` for local settings. Real secrets must remain outsi
 - `PROJECT_PLAN.md` — approved implementation plan
 - `PHASE_1_AUDIT.md` — current frontend inventory and conversion findings
 - `PHASE_2_ARCHITECTURE.md` — confirmed Myriad architecture and Dede mapping
+- `PHASE_3_DOMAIN_MODEL.md` — proposed Dede entities and relationships
 
 The original static frontend remains preserved in the sibling folder `dede expedition website 2026`.

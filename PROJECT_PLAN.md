@@ -95,4 +95,5 @@ The next phase starts only after the owner reviews the completed phase and expli
 
 - Phase 1: complete — frontend audit and conversion map
 - Phase 2: complete — Myriad architecture confirmed and mapped to Dede
-- Phase 3: awaiting approval — Dede domain-model design
+- Phase 3: complete — Dede domain-model design
+- Phase 4: awaiting approval — read-only Supabase schema inspection and compatibility planning
