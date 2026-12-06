@@ -4,6 +4,8 @@ from django.conf import settings
 from django.db import models
 from django.db.models import F, Q
 
+from travel.models import Destination, Package
+
 
 class Inquiry(models.Model):
     class Kind(models.TextChoices):
@@ -83,6 +85,50 @@ class InquiryEvent(models.Model):
 
     class Meta:
         ordering = ["created_at"]
+
+
+class ServiceRequest(models.Model):
+    class Type(models.TextChoices):
+        SAFARI = "safari", "Tours and safaris"
+        PACKAGE = "package", "Package enquiry"
+        MICE = "mice", "MICE and corporate travel"
+        STUDENT = "student", "Student travel"
+        SUPPORT = "support", "Travel support"
+        HOTEL = "hotel", "Hotels and accommodation"
+        FLIGHT = "flight", "Flights and charter"
+        TRANSFER = "transfer", "Transfers and ground transport"
+        VISA = "visa", "Visa and travel documents"
+        PARTNER = "partner", "Travel-agent partnership"
+        QUOTE = "quote", "Quote request"
+
+    inquiry = models.OneToOneField(Inquiry, on_delete=models.CASCADE, related_name="service_request")
+    service_type = models.CharField(max_length=20, choices=Type.choices, db_index=True)
+    package = models.ForeignKey(Package, null=True, blank=True, on_delete=models.SET_NULL, related_name="service_requests")
+    destination = models.ForeignKey(Destination, null=True, blank=True, on_delete=models.SET_NULL, related_name="service_requests")
+    details = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.get_service_type_display()} — {self.inquiry.full_name}"
+
+
+class NewsletterSubscription(models.Model):
+    email = models.EmailField(unique=True)
+    privacy_consent = models.BooleanField(default=True)
+    source = models.CharField(max_length=80, default="website")
+    is_active = models.BooleanField(default=True)
+    subscribed_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-subscribed_at"]
+
+    def __str__(self):
+        return self.email
 
 
 class SubmissionKey(models.Model):

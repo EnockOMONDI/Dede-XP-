@@ -10,7 +10,7 @@ from django.db.models import F
 
 from notifications.services import queue_inquiry_emails
 
-from .models import Inquiry, InquiryEvent, RateBucket, SubmissionKey
+from .models import Inquiry, InquiryEvent, NewsletterSubscription, RateBucket, ServiceRequest, SubmissionKey
 
 
 class IdempotencyConflict(Exception):
@@ -44,6 +44,16 @@ def _fingerprint(data):
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
+def _json_safe(value):
+    if hasattr(value, "pk"):
+        return {"id": value.pk, "name": str(value)}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    if hasattr(value, "isoformat"):
+        return value.isoformat()
+    return value
+
+
 @transaction.atomic
 def create_inquiry(*, data, submission_key, ip_address):
     """Persist one enquiry atomically and make retries return the same record."""
@@ -73,3 +83,32 @@ def _trigger_email_worker():
     from notifications.services import trigger_cloudflare_worker
 
     trigger_cloudflare_worker()
+
+
+@transaction.atomic
+def create_service_request(*, form, ip_address):
+    """Persist a typed request through the same enquiry and email pipeline."""
+
+    inquiry, created = create_inquiry(
+        data=form.inquiry_data(),
+        submission_key=form.cleaned_data["submission_key"],
+        ip_address=ip_address,
+    )
+    details = {key: _json_safe(value) for key, value in form.payload().items()}
+    package = form.cleaned_data.get("package")
+    destination = form.cleaned_data.get("destination")
+    service_request, _ = ServiceRequest.objects.get_or_create(
+        inquiry=inquiry,
+        defaults={
+            "service_type": form.service_type,
+            "package": package if getattr(package, "pk", None) else None,
+            "destination": destination if getattr(destination, "pk", None) else None,
+            "details": details,
+        },
+    )
+    return service_request, created
+
+
+def subscribe_to_newsletter(*, email, ip_address):
+    check_limits(ip_address=ip_address, email=email)
+    return NewsletterSubscription.objects.get_or_create(email=email, defaults={"privacy_consent": True})

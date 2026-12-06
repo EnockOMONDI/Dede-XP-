@@ -1,0 +1,9 @@
+{% extends "website/base.html" %}
+
+{% block title %}Stay updated | Dede Expeditions{% endblock %}
+
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="form-page"><section class="section warm"><div class="wrap form-shell"><div class="section-heading"><small class="eyebrow">STAY UPDATED</small><h1>Travel inspiration from Dede</h1><p>Subscribe for travel tips, new journeys, and occasional Dede updates.</p></div><form method="post" class="dede-form">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}<button class="gradient-btn" type="submit">SUBSCRIBE</button></form></div></section></main>
+{% include "website/partials/footer.html" %}
+{% endblock %}
