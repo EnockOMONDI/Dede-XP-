@@ -52,6 +52,7 @@ if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
     CSRF_TRUSTED_ORIGINS.append("https://" + os.environ["RENDER_EXTERNAL_HOSTNAME"])
 
 INSTALLED_APPS = [
+    "unfold",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -63,6 +64,15 @@ INSTALLED_APPS = [
     "notifications",
     "website",
 ]
+
+UNFOLD = {
+    "SITE_TITLE": "Dede Expeditions Admin",
+    "SITE_HEADER": "Dede Expeditions",
+    "SITE_SUBHEADER": "Travel operations",
+    "SITE_URL": "/",
+    "SITE_SYMBOL": "travel_explore",
+    "SHOW_LANGUAGES": False,
+}
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

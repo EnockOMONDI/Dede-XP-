@@ -1,5 +1,6 @@
 # Version family follows the audited Myriad architecture.
 Django>=5.2,<5.3
+django-unfold>=0.65,<1
 dj-database-url>=3,<4
 psycopg[binary]>=3.2,<4
 gunicorn>=23,<26
