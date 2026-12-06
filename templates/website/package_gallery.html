@@ -1,0 +1,9 @@
+{% extends "website/base.html" %}
+
+{% block title %}{{ package.name }} gallery | Dede Expeditions{% endblock %}
+
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="catalogue-page"><section class="catalogue-intro section warm"><div class="wrap section-heading"><small class="eyebrow">JOURNEY GALLERY</small><h1>{{ package.name }}</h1><p>Scenes from the places and moments this journey is built around.</p></div></section><section class="section"><div class="wrap gallery-grid">{% for image in gallery %}<figure><img src="{{ image.media.public_url }}" alt="{{ image.media.alt_text|default:image.title|default:package.name }}" loading="lazy">{% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}</figure>{% empty %}<div class="catalogue-empty"><h2>Gallery coming soon</h2><p>Our team is preparing the visual story for this journey.</p></div>{% endfor %}</div></section></main>
+{% include "website/partials/footer.html" %}
+{% endblock %}

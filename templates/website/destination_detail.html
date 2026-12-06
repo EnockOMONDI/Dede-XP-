@@ -1,0 +1,9 @@
+{% extends "website/base.html" %}
+
+{% block title %}{{ destination.name }} | Dede Expeditions{% endblock %}
+
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="catalogue-page"><section class="catalogue-intro section warm"><div class="wrap section-heading"><small class="eyebrow">{{ destination.get_destination_type_display|upper }}</small><h1>{{ destination.name }}</h1><p>{{ destination.description }}</p></div></section>{% if children %}<section class="section"><div class="wrap"><h2>Explore nearby</h2><div class="destination-child-grid">{% for child in children %}<a href="{% url 'destination_detail' child.slug %}">{{ child.name }} <span>→</span></a>{% endfor %}</div></div></section>{% endif %}<section class="section"><div class="wrap"><div class="section-heading"><small class="eyebrow">PUBLISHED JOURNEYS</small><h2>Journeys in {{ destination.name }}</h2></div><div class="catalogue-grid">{% for package in packages %}<article class="catalogue-card"><div class="catalogue-card-placeholder">{{ package.name }}</div><div class="catalogue-card-body"><small>{{ package.duration_days }} days · {{ package.get_region_display }}</small><h2>{{ package.name }}</h2><a class="text-link" href="{% url 'package_detail' package.slug %}">VIEW JOURNEY →</a></div></article>{% empty %}<div class="catalogue-empty"><h2>Custom journeys welcome</h2><p>There are no published packages for this destination yet. We can design one around your dates and interests.</p><a class="gradient-btn" href="{% url 'contact' %}">PLAN THIS DESTINATION</a></div>{% endfor %}</div></div></section></main>
+{% include "website/partials/footer.html" %}
+{% endblock %}

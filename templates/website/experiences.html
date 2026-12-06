@@ -1,0 +1,9 @@
+{% extends "website/base.html" %}
+
+{% block title %}Experiences | Dede Expeditions{% endblock %}
+
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="catalogue-page"><section class="catalogue-intro section warm"><div class="wrap section-heading"><small class="eyebrow">EXPERIENCES</small><h1>Travel deeper into Kenya</h1><p>Signature journeys shaped around wildlife, culture, conservation, heritage, food, and human connection.</p></div></section><section class="section"><div class="wrap experience-grid">{% for experience in experiences %}<article><h2>{{ experience.name }}</h2><p>{{ experience.subtitle }}</p><p>{{ experience.description }}</p><a class="text-link" href="{% url 'contact' %}?experience={{ experience.slug }}">DESIGN THIS EXPERIENCE →</a></article>{% empty %}<div class="catalogue-empty"><h2>Experiences are being curated</h2><p>Our specialists are preparing the next set of signature journeys.</p></div>{% endfor %}</div></section></main>
+{% include "website/partials/footer.html" %}
+{% endblock %}

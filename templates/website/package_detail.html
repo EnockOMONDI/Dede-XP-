@@ -1,0 +1,14 @@
+{% extends "website/base.html" %}
+
+{% block title %}{{ package.name }} | Dede Expeditions{% endblock %}
+
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="package-page">
+  <section class="package-hero section warm"><div class="wrap package-hero-grid"><div>{% if package.category %}<small class="eyebrow">{{ package.category.name }}</small>{% endif %}<h1>{{ package.name }}</h1><p class="package-subtitle">{{ package.subtitle }}</p><p>{{ package.main_destination.name }} · {{ package.duration_days }} days / {{ package.duration_nights }} nights</p><a class="gradient-btn" href="{% url 'contact' %}?package={{ package.slug }}">ENQUIRE ABOUT THIS JOURNEY</a></div>{% if package.featured_media %}<img src="{{ package.featured_media.public_url }}" alt="{{ package.featured_media.alt_text|default:package.name }}">{% endif %}</div></section>
+  <section class="section"><div class="wrap package-content"><div><h2>About this journey</h2>{{ package.description|linebreaks }}{% if package.highlights %}<h2>Highlights</h2>{{ package.highlights|linebreaks }}{% endif %}{% if package.inclusions %}<h2>Included</h2>{{ package.inclusions|linebreaks }}{% endif %}{% if package.exclusions %}<h2>Not included</h2>{{ package.exclusions|linebreaks }}{% endif %}</div><aside class="package-aside"><div><small>FROM</small><strong>{{ package.price_currency }} {{ package.adult_price }}</strong><span>per adult sharing</span></div>{% if package.single_occupancy_price %}<div><small>PRIVATE ROOM</small><strong>{{ package.price_currency }} {{ package.single_occupancy_price }}</strong></div>{% endif %}<a class="outline-btn" href="{% url 'package_gallery' package.slug %}">VIEW GALLERY</a></aside></div></section>
+  {% if itinerary %}<section class="section warm"><div class="wrap"><div class="section-heading"><small class="eyebrow">ITINERARY</small><h2>{{ itinerary.title }}</h2><p>{{ itinerary.overview }}</p></div><div class="itinerary-list">{% for day in itinerary_days %}<article><small>DAY {{ day.day_number }}</small><h3>{{ day.title }}</h3>{% if day.destination %}<p>{{ day.destination.name }}</p>{% endif %}<p>{{ day.description|default:day.summary }}</p></article>{% endfor %}</div></div></section>{% endif %}
+  {% if package.departures.exists %}<section class="section"><div class="wrap"><h2>Upcoming departures</h2><div class="departure-grid">{% for departure in package.departures.all %}{% if departure.is_active %}<article><h3>{{ departure.label }}</h3><p>{{ departure.starts_on }} – {{ departure.ends_on }}</p><small>{{ departure.departure_location }}</small></article>{% endif %}{% endfor %}</div></div></section>{% endif %}
+</main>
+{% include "website/partials/footer.html" %}
+{% endblock %}
