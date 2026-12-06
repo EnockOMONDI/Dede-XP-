@@ -1,3 +1,4 @@
+import logging
 import uuid
 from datetime import timedelta
 
@@ -7,8 +8,11 @@ from django.db import transaction
 from django.db.models import F, Q
 from django.template.loader import render_to_string
 from django.utils import timezone
+import requests
 
 from .models import OutboxMessage, WorkerHeartbeat
+
+logger = logging.getLogger(__name__)
 
 
 def queue_inquiry_emails(inquiry):
@@ -34,6 +38,27 @@ def queue_inquiry_emails(inquiry):
         text_body=render_to_string("emails/team.txt", context),
         reply_to=inquiry.email,
     )
+
+
+def trigger_cloudflare_worker():
+    """Ask the immediate-only Cloudflare Worker to process the committed outbox."""
+
+    url = settings.CLOUDFLARE_EMAIL_WORKER_URL
+    token = settings.CLOUDFLARE_WORKER_TOKEN
+    if not url or not token:
+        logger.warning("Cloudflare email worker is not configured; outbox remains pending.")
+        return False
+    try:
+        response = requests.post(
+            url,
+            headers={"X-Worker-Token": token, "Accept": "application/json"},
+            timeout=(2, 5),
+        )
+        response.raise_for_status()
+        return True
+    except requests.RequestException:
+        logger.exception("Immediate Cloudflare email worker trigger failed.")
+        return False
 
 
 def claim_next():

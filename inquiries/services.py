@@ -61,6 +61,15 @@ def create_inquiry(*, data, submission_key, ip_address):
     inquiry = Inquiry.objects.create(**data)
     InquiryEvent.objects.create(to_status=Inquiry.Status.NEW, inquiry=inquiry)
     queue_inquiry_emails(inquiry)
+    transaction.on_commit(_trigger_email_worker)
     submission.inquiry = inquiry
     submission.save(update_fields=["inquiry"])
     return inquiry, True
+
+
+def _trigger_email_worker():
+    """Trigger Cloudflare only after the enquiry and outbox commit succeeds."""
+
+    from notifications.services import trigger_cloudflare_worker
+
+    trigger_cloudflare_worker()

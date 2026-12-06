@@ -63,6 +63,26 @@ class OutboxTests(TestCase):
 
 
 class WorkerEndpointTests(TestCase):
+    @override_settings(
+        CLOUDFLARE_EMAIL_WORKER_URL="https://worker.example/run",
+        CLOUDFLARE_WORKER_TOKEN="django-to-worker-token",
+    )
+    @patch("notifications.services.requests.post")
+    def test_enquiry_triggers_cloudflare_after_commit(self, post):
+        post.return_value.raise_for_status.return_value = None
+        with self.captureOnCommitCallbacks(execute=True) as callbacks:
+            create_inquiry(
+                data=enquiry_data("immediate@example.com"),
+                submission_key="33333333-3333-3333-3333-333333333333",
+                ip_address="127.0.0.3",
+            )
+        self.assertEqual(len(callbacks), 1)
+        post.assert_called_once_with(
+            "https://worker.example/run",
+            headers={"X-Worker-Token": "django-to-worker-token", "Accept": "application/json"},
+            timeout=(2, 5),
+        )
+
     @override_settings(INTERNAL_WORKER_TOKEN="test-worker-token")
     def test_worker_endpoint_rejects_missing_token_and_accepts_valid_token(self):
         client = Client()

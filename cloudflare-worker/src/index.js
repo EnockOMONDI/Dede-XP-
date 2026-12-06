@@ -1,9 +1,9 @@
 /**
  * Dede email-outbox scheduler.
  *
- * Cloudflare Workers Free runs this handler on a Cron Trigger. The Worker
- * contains no customer data and no email credentials; it only invokes the
- * protected Django processor with a secret stored in Cloudflare Workers.
+ * Django invokes this Worker immediately after an enquiry transaction commits.
+ * The Worker contains no customer data and no email credentials; it only
+ * invokes the protected Django processor with a secret stored in Cloudflare.
  */
 
 async function processOutbox(env) {
@@ -22,10 +22,6 @@ async function processOutbox(env) {
 }
 
 export default {
-  async scheduled(controller, env, ctx) {
-    ctx.waitUntil(processOutbox(env));
-  },
-
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
