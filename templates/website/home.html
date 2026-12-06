@@ -31,4 +31,34 @@
 
 {% block extra_scripts %}
 <script src="{% static 'website/script.js' %}?v=20261206"></script>
+<script>
+  (() => {
+    const assetUrl = value => value && value.startsWith('assets/') ? `/static/website/${value}` : value;
+    const fixAssets = root => root?.querySelectorAll('img[src^="assets/"]').forEach(img => { img.src = assetUrl(img.getAttribute('src')); });
+    ['miceGrid', 'kenyaGrid', 'journeyGrid'].forEach(id => {
+      const node = document.getElementById(id); fixAssets(node);
+      if (node) new MutationObserver(() => fixAssets(node)).observe(node, {childList: true, subtree: true});
+    });
+    const hero = document.getElementById('heroImage');
+    const fixHero = () => { if (hero) hero.style.backgroundImage = hero.style.backgroundImage.replace(/url\((['"]?)assets\//g, "url($1/static/website/assets/"); };
+    fixHero(); if (hero) new MutationObserver(fixHero).observe(hero, {attributes: true, attributeFilter: ['style']});
+  })();
+  (() => {
+    const routes = {
+      'Non-Resident Safari':'{% url "safari_non_resident" %}', 'Tembea Kenya':'{% url "tembea_kenya" %}', 'Joining Safaris':'{% url "joining_safaris" %}',
+      'Africa':'{% url "international_africa" %}', 'Middle East':'{% url "international_middle_east" %}', 'Asia':'{% url "international_asia" %}', 'Europe':'{% url "international_europe" %}', 'Honeymoons':'{% url "international_honeymoons" %}', 'Festive Offers':'{% url "international_festive" %}',
+      'Corporate Meetings':'{% url "mice_meetings" %}', 'Incentive Travel':'{% url "incentive_travel" %}', 'Conferences':'{% url "conferences" %}', 'Events & Exhibitions':'{% url "events_exhibitions" %}', 'The Savannah':'{% url "the_savannah" %}', 'Bleisure Extensions':'{% url "bleisure_extensions" %}',
+      'School Getaways':'{% url "student_school_getaways" %}', 'Educational Day Trips':'{% url "educational_day_trips" %}', 'World Scholar’s Cup':'{% url "world_scholars_cup" %}', 'Model United Nations':'{% url "model_united_nations" %}', 'Coding & Robotics':'{% url "coding_robotics" %}', 'Spain Football Camp':'{% url "spain_football" %}', 'Spain Basketball Program':'{% url "spain_basketball" %}', 'Spain Ski & Switzerland Program':'{% url "spain_ski" %}', 'Cultural Exchanges':'{% url "cultural_exchanges" %}',
+      'Air & Charter Coordination':'{% url "air_charter" %}', 'Ground Transport & Logistics':'{% url "ground_transport" %}', 'Airport Meet & Assist':'{% url "airport_meet_assist" %}', 'SGR Rail Travel':'{% url "sgr_rail" %}', 'Travel Documents & Visas':'{% url "travel_documents" %}'
+    };
+    document.querySelectorAll('#desktopNav .dropdown .dropdown-item').forEach(item => {
+      const name = item.querySelector('strong')?.textContent.trim();
+      if (routes[name]) { const link = document.createElement('a'); link.href = routes[name]; link.innerHTML = item.innerHTML; item.replaceWith(link); }
+    });
+    document.querySelectorAll('#mobileNav .mobile-sub span').forEach(item => {
+      const name = item.firstChild?.textContent.trim();
+      if (routes[name]) { const link = document.createElement('a'); link.href = routes[name]; link.innerHTML = item.innerHTML; item.replaceWith(link); }
+    });
+  })();
+</script>
 {% endblock %}

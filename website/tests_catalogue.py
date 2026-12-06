@@ -1,7 +1,10 @@
+from datetime import timedelta
+
 from django.test import TestCase
 from django.urls import reverse
+from django.utils.timezone import localdate
 
-from travel.models import Destination, Package, PackageCategory, TravelCollection
+from travel.models import Destination, Package, PackageCategory, PackageDeparture, TravelCollection
 
 
 class PublicCatalogueTests(TestCase):
@@ -63,3 +66,28 @@ class PublicCatalogueTests(TestCase):
         response = self.client.get(reverse("packages") + "?collection=kenya-safaris", HTTP_HOST="localhost")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Mara Discovery")
+
+    def test_package_renders_recorded_notes_and_only_future_active_departures(self):
+        self.package.travel_notes = "Carry a soft-sided bag."
+        self.package.save(update_fields=["travel_notes"])
+        today = localdate()
+        for label, date, active in (
+            ("Next confirmed listing", today + timedelta(days=10), True),
+            ("Past departure", today - timedelta(days=10), True),
+            ("Inactive listing", today + timedelta(days=11), False),
+        ):
+            PackageDeparture.objects.create(
+                package=self.package, label=label, starts_on=date,
+                ends_on=date + timedelta(days=3), is_active=active,
+            )
+        response = self.client.get(self.package.get_absolute_url(), HTTP_HOST="localhost")
+        self.assertContains(response, "Carry a soft-sided bag.")
+        self.assertContains(response, "Next confirmed listing")
+        self.assertNotContains(response, "Past departure")
+        self.assertNotContains(response, "Inactive listing")
+        self.assertNotContains(response, "View journey photos")
+        form = self.client.get(
+            reverse("service_request", args=["package"]) + "?package=mara-discovery",
+            HTTP_HOST="localhost",
+        ).context["form"]
+        self.assertEqual(form.initial["package"], self.package)

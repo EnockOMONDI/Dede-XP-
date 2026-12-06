@@ -1,14 +1,65 @@
 {% extends "website/base.html" %}
 
-{% block title %}{{ package.name }} | Dede Expeditions{% endblock %}
-
+{% block title %}{{ package.meta_title|default:package.name }} | Dede Expeditions{% endblock %}
+{% block meta_description %}{{ package.meta_description|default:package.subtitle|default:package.description|striptags|truncatechars:155 }}{% endblock %}
 {% block content %}
 {% include "website/partials/header.html" %}
 <main class="package-page">
-  <section class="package-hero section warm"><div class="wrap package-hero-grid"><div>{% if package.category %}<small class="eyebrow">{{ package.category.name }}</small>{% endif %}<h1>{{ package.name }}</h1><p class="package-subtitle">{{ package.subtitle }}</p><p>{{ package.main_destination.name }} · {{ package.duration_days }} days / {{ package.duration_nights }} nights</p><a class="gradient-btn" href="{% url 'contact' %}?package={{ package.slug }}">ENQUIRE ABOUT THIS JOURNEY</a></div>{% if package.featured_media %}<img src="{{ package.featured_media.public_url }}" alt="{{ package.featured_media.alt_text|default:package.name }}">{% endif %}</div></section>
-  <section class="section"><div class="wrap package-content"><div><h2>About this journey</h2>{{ package.description|linebreaks }}{% if package.highlights %}<h2>Highlights</h2>{{ package.highlights|linebreaks }}{% endif %}{% if package.inclusions %}<h2>Included</h2>{{ package.inclusions|linebreaks }}{% endif %}{% if package.exclusions %}<h2>Not included</h2>{{ package.exclusions|linebreaks }}{% endif %}</div><aside class="package-aside"><div><small>FROM</small><strong>{{ package.price_currency }} {{ package.adult_price }}</strong><span>per adult sharing</span></div>{% if package.single_occupancy_price %}<div><small>PRIVATE ROOM</small><strong>{{ package.price_currency }} {{ package.single_occupancy_price }}</strong></div>{% endif %}<a class="outline-btn" href="{% url 'package_gallery' package.slug %}">VIEW GALLERY</a></aside></div></section>
-  {% if itinerary %}<section class="section warm"><div class="wrap"><div class="section-heading"><small class="eyebrow">ITINERARY</small><h2>{{ itinerary.title }}</h2><p>{{ itinerary.overview }}</p></div><div class="itinerary-list">{% for day in itinerary_days %}<article><small>DAY {{ day.day_number }}</small><h3>{{ day.title }}</h3>{% if day.destination %}<p>{{ day.destination.name }}</p>{% endif %}<p>{{ day.description|default:day.summary }}</p></article>{% endfor %}</div></div></section>{% endif %}
-  {% if package.departures.exists %}<section class="section"><div class="wrap"><h2>Upcoming departures</h2><div class="departure-grid">{% for departure in package.departures.all %}{% if departure.is_active %}<article><h3>{{ departure.label }}</h3><p>{{ departure.starts_on }} – {{ departure.ends_on }}</p><small>{{ departure.departure_location }}</small></article>{% endif %}{% endfor %}</div></div></section>{% endif %}
+  <section class="package-hero section warm"><div class="wrap package-hero-grid">
+    <div>
+      {% if package.category %}<small class="eyebrow">{{ package.category.name }}</small>{% endif %}
+      <h1>{{ package.name }}</h1>
+      {% if package.subtitle %}<p class="package-subtitle">{{ package.subtitle }}</p>{% endif %}
+      <p>{% if package.main_destination.is_active %}<a href="{{ package.main_destination.get_absolute_url }}">{{ package.main_destination.name }}</a>{% else %}{{ package.main_destination.name }}{% endif %} · {{ package.duration_days }} days{% if package.duration_nights %} / {{ package.duration_nights }} nights{% endif %}</p>
+      <a class="gradient-btn" href="{% url 'service_request' 'package' %}?package={{ package.slug|urlencode }}">Enquire about this journey</a>
+    </div>
+    {% if package.featured_media.public_url %}<img src="{{ package.featured_media.public_url }}" alt="{{ package.featured_media.alt_text|default:package.name }}">{% endif %}
+  </div></section>
+  <section class="section"><div class="wrap package-content">
+    <div>
+      <h2>About this journey</h2>{{ package.description|linebreaks }}
+      {% if package.aeo_summary and package.aeo_summary != package.description %}<h2>Journey at a glance</h2>{{ package.aeo_summary|linebreaks }}{% endif %}
+      {% if package.highlights %}<h2>Highlights</h2>{{ package.highlights|linebreaks }}{% endif %}
+      {% if package.inclusions %}<h2>Included</h2>{{ package.inclusions|linebreaks }}{% endif %}
+      {% if package.exclusions %}<h2>Not included</h2>{{ package.exclusions|linebreaks }}{% endif %}
+      {% if package.travel_notes %}<h2>Travel notes</h2>{{ package.travel_notes|linebreaks }}{% endif %}
+      {% if package.packing_list_custom %}<h2>What to pack</h2>{{ package.packing_list_custom|linebreaks }}{% endif %}
+      {% if accommodations %}
+        <h2>Accommodation options</h2><ul>{% for stay in accommodations %}<li>{{ stay.name }} · {{ stay.get_accommodation_type_display }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if travel_modes %}
+        <h2>Travel options</h2><ul>{% for mode in travel_modes %}<li>{{ mode.name }} · {{ mode.departure_location }} to {{ mode.arrival_location }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+    <aside class="package-aside">
+      {% if package.adult_price %}<div><small>From</small><strong>{{ package.price_currency }} {{ package.adult_price }}</strong><span>per adult sharing</span></div>{% else %}<div><strong>Price on request</strong></div>{% endif %}
+      {% if package.adult_price and package.single_occupancy_price %}<div><small>Single occupancy</small><strong>{{ package.price_currency }} {{ package.single_occupancy_price }}</strong></div>{% endif %}
+      <p>Ask for a quote for your dates, party size and room arrangements. An enquiry does not reserve a place.</p>
+      {% if has_gallery %}<a class="text-link" href="{% url 'package_gallery' package.slug %}">View journey photos →</a>{% endif %}
+    </aside>
+  </div></section>
+  {% if itinerary %}
+    <section class="section warm"><div class="wrap">
+      <div class="section-heading"><h2>{{ itinerary.title }}</h2>{% if itinerary.overview %}<p>{{ itinerary.overview }}</p>{% endif %}</div>
+      <div class="itinerary-list">{% for day in itinerary_days %}<article>
+        <small>Day {{ day.day_number }}</small><h3>{{ day.title }}</h3>
+        {% if day.route %}<p>{{ day.route }}</p>{% elif day.destination %}<p>{{ day.destination.name }}</p>{% endif %}
+        {{ day.description|default:day.summary|linebreaks }}
+        {% if day.main_activities %}<h4>Activities</h4>{{ day.main_activities|linebreaks }}{% endif %}
+        {% if day.optional_activities %}<h4>Optional activities</h4>{{ day.optional_activities|linebreaks }}{% endif %}
+        {% if day.overnight_location %}<p><strong>Overnight</strong> {{ day.overnight_location }}</p>{% elif day.accommodation %}<p><strong>Overnight</strong> {{ day.accommodation.name }}</p>{% endif %}
+        {% if day.breakfast or day.lunch or day.dinner %}<p><strong>Meals</strong> {% if day.breakfast %}Breakfast {% endif %}{% if day.lunch %}Lunch {% endif %}{% if day.dinner %}Dinner{% endif %}</p>{% endif %}
+      </article>{% endfor %}</div>
+    </div></section>
+  {% endif %}
+  {% if departures %}
+    <section class="section"><div class="wrap"><h2>Upcoming departures</h2><div class="departure-grid">
+      {% for departure in departures %}<article><h3>{{ departure.label }}</h3><p>{{ departure.starts_on }} – {{ departure.ends_on }}</p>
+        {% if departure.departure_location %}<p>Meeting point: {{ departure.departure_location }}{% if departure.departure_time %} at {{ departure.departure_time }}{% endif %}</p>{% endif %}
+        {% if departure.return_location or departure.return_time_note %}<p>Return: {{ departure.return_location }} {{ departure.return_time_note }}</p>{% endif %}
+      </article>{% endfor %}
+    </div></div></section>
+  {% endif %}
 </main>
 {% include "website/partials/footer.html" %}
 {% endblock %}

@@ -1,8 +1,10 @@
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
+from django.utils.timezone import localdate
 
 from travel.models import Destination, Experience, Package, PackageCategory, TravelCollection
+from .context_processors import navigation
 
 
 def published_packages():
@@ -36,16 +38,16 @@ def _package_context(request, packages, *, title, eyebrow, description, selected
         "selected_collection": selected_collection,
         "selected_destination": selected_destination,
         "query": request.GET.get("q", "").strip(),
+        "filters": request.GET,
     }
 
 
-def package_list(request):
-    packages = published_packages()
-    selected_collection = None
+def _filtered_packages(request, packages, collection=None):
+    selected_collection = collection
     selected_destination = None
 
     collection_slug = request.GET.get("collection", "").strip()
-    if collection_slug:
+    if collection_slug and collection is None:
         selected_collection = get_object_or_404(TravelCollection, slug=collection_slug, is_active=True)
         packages = packages.filter(collections=selected_collection)
 
@@ -66,7 +68,11 @@ def package_list(request):
             | Q(description__icontains=query)
             | Q(main_destination__name__icontains=query)
         ).distinct()
+    return packages, selected_collection, selected_destination
 
+
+def package_list(request):
+    packages, selected_collection, selected_destination = _filtered_packages(request, published_packages())
     return render(
         request,
         "website/catalogue_list.html",
@@ -74,8 +80,8 @@ def package_list(request):
             request,
             packages,
             title="Packages and journeys",
-            eyebrow="THE Dede CATALOGUE",
-            description="Browse published journeys, safaris, getaways, and international trips shaped around how you want to travel.",
+            eyebrow="Dede catalogue",
+            description="Compare Kenya safaris, local getaways and international trips by route and duration. Open an itinerary to check what is included and enquire about availability.",
             selected_collection=selected_collection,
             selected_destination=selected_destination,
         ),
@@ -84,30 +90,47 @@ def package_list(request):
 
 def collection_detail(request, slug):
     collection = get_object_or_404(TravelCollection, slug=slug, is_active=True)
+    packages, _, destination = _filtered_packages(request, published_packages().filter(collections=collection), collection)
     return render(
         request,
         "website/catalogue_list.html",
         _package_context(
             request,
-            published_packages().filter(collections=collection),
+            packages,
             title=collection.name,
             eyebrow=collection.get_section_display().upper(),
-            description=collection.description or "Explore journeys in this Dede collection.",
+            description=collection.description,
             selected_collection=collection,
+            selected_destination=destination,
         ),
     )
 
 
 def package_detail(request, slug):
-    package = get_object_or_404(published_packages().prefetch_related("gallery_images__media", "departures", "available_accommodations", "available_travel_modes"), slug=slug)
+    package = get_object_or_404(published_packages(), slug=slug)
     itinerary = getattr(package, "itinerary", None)
     days = itinerary.days.select_related("destination", "accommodation").all() if itinerary else []
-    return render(request, "website/package_detail.html", {"package": package, "itinerary": itinerary, "itinerary_days": days})
+    return render(request, "website/package_detail.html", {
+        "package": package,
+        "itinerary": itinerary,
+        "itinerary_days": days,
+        "departures": package.departures.filter(is_active=True, starts_on__gte=localdate()),
+        "has_gallery": bool(_visible_gallery(package)),
+        "accommodations": package.available_accommodations.filter(is_active=True),
+        "travel_modes": package.available_travel_modes.filter(is_active=True),
+    })
+
+
+def _visible_gallery(package):
+    return [
+        image for image in package.gallery_images.filter(is_visible=True).select_related("media")
+        if image.media.public_url
+    ]
 
 
 def package_gallery(request, slug):
     package = get_object_or_404(published_packages(), slug=slug)
-    gallery = package.gallery_images.filter(is_visible=True).select_related("media")
+    gallery = _visible_gallery(package)
     return render(request, "website/package_gallery.html", {"package": package, "gallery": gallery})
 
 
@@ -129,6 +152,7 @@ def destination_detail(request, slug):
 
 def tours_safaris(request):
     packages = published_packages().filter(region__in=[Package.Region.KENYA_SAFARI, Package.Region.KENYA_COAST, Package.Region.DAY_TRIPS])
+    packages, collection, destination = _filtered_packages(request, packages)
     return render(
         request,
         "website/catalogue_list.html",
@@ -137,13 +161,16 @@ def tours_safaris(request):
             packages,
             title="Tours and safaris",
             eyebrow="TOURS & SAFARIS",
-            description="Discover wildlife, culture, conservation, landscapes, and the people who make Kenya unforgettable.",
-        ),
+            description="Compare private Kenya safaris, resident getaways and scheduled shared departures. Choose by dates, pace, travel time and the wildlife or coast experiences you want.",
+            selected_collection=collection,
+            selected_destination=destination,
+        ) | {"planning_links": navigation(request)["nav_tours"], "guide": "Choose a private safari when your group needs control over pace and dates. Choose a joining departure when you can work with a fixed itinerary. If you live in Kenya, compare Tembea Kenya for shorter breaks and applicable resident options."},
     )
 
 
 def international_trips(request):
     packages = published_packages().filter(region=Package.Region.INTERNATIONAL)
+    packages, collection, destination = _filtered_packages(request, packages)
     return render(
         request,
         "website/catalogue_list.html",
@@ -152,8 +179,10 @@ def international_trips(request):
             packages,
             title="International trips",
             eyebrow="INTERNATIONAL TRIPS",
-            description="Curated travel beyond Kenya, with Dede support from the first conversation to the final itinerary.",
-        ),
+            description="Plan travel from Kenya to Africa, the Middle East, Asia or Europe. Compare city breaks, multi-stop holidays, honeymoons and festive trips.",
+            selected_collection=collection,
+            selected_destination=destination,
+        ) | {"planning_links": navigation(request)["nav_international"], "guide": "Start with one destination or celebration, then count full days after flights and transfers. Confirm entry and transit requirements for every passport, compare luggage limits across carriers, and check change terms before you commit."},
     )
 
 

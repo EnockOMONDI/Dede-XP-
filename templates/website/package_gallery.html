@@ -2,8 +2,9 @@
 
 {% block title %}{{ package.name }} gallery | Dede Expeditions{% endblock %}
 
+{% block meta_description %}View photos and captions for {{ package.name }} and return to the itinerary to plan your journey.{% endblock %}
 {% block content %}
 {% include "website/partials/header.html" %}
-<main class="catalogue-page"><section class="catalogue-intro section warm"><div class="wrap section-heading"><small class="eyebrow">JOURNEY GALLERY</small><h1>{{ package.name }}</h1><p>Scenes from the places and moments this journey is built around.</p></div></section><section class="section"><div class="wrap gallery-grid">{% for image in gallery %}<figure><img src="{{ image.media.public_url }}" alt="{{ image.media.alt_text|default:image.title|default:package.name }}" loading="lazy">{% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}</figure>{% empty %}<div class="catalogue-empty"><h2>Gallery coming soon</h2><p>Our team is preparing the visual story for this journey.</p></div>{% endfor %}</div></section></main>
+<main class="catalogue-page"><section class="catalogue-intro section warm"><div class="wrap section-heading"><small class="eyebrow">JOURNEY GALLERY</small><h1>{{ package.name }}</h1><p><a class="text-link" href="{{ package.get_absolute_url }}">Back to the itinerary →</a></p></div></section><section class="section"><div class="wrap gallery-grid">{% for image in gallery %}<figure><img src="{{ image.media.public_url }}" alt="{{ image.media.alt_text|default:image.title|default:package.name }}" loading="lazy">{% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}</figure>{% empty %}<div class="catalogue-empty"><h2>Ask us to show you the details</h2><p>Ask the team about the accommodation, route or activities for this itinerary.</p><a class="gradient-btn" href="{% url 'service_request' 'package' %}?package={{ package.slug|urlencode }}">ENQUIRE ABOUT THIS JOURNEY</a></div>{% endfor %}</div></section></main>
 {% include "website/partials/footer.html" %}
 {% endblock %}
