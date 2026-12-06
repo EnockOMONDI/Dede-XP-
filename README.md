@@ -8,8 +8,10 @@ Current status: Phase 1 frontend audit complete. No Django application code or d
 
 ```bash
 source .venv/bin/activate
-pip install -r requirements/base.txt
+env -u PYTHONPATH .venv/bin/python -m pip install -r requirements/base.txt
 ```
+
+This workspace currently inherits a machine-level `PYTHONPATH`; unset it when running project commands so the virtual environment remains isolated.
 
 Copy `.env.example` to `.env` for local settings. Real secrets must remain outside Git.
 
