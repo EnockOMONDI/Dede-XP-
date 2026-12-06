@@ -1,0 +1,9 @@
+{% extends "website/base.html" %}
+
+{% block title %}Request received | Dede Expeditions{% endblock %}
+
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="form-page"><section class="section warm"><div class="wrap form-shell"><div class="section-heading"><small class="eyebrow">THANK YOU</small><h1>{{ title }} received</h1><p>Your request is safely with the Dede team. We will review the details and contact you using the information provided.</p><a class="gradient-btn" href="{% url 'home' %}">BACK TO HOME</a></div></div></section></main>
+{% include "website/partials/footer.html" %}
+{% endblock %}

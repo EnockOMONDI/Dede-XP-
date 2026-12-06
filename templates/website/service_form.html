@@ -1,0 +1,9 @@
+{% extends "website/base.html" %}
+
+{% block title %}{{ form_title }} | Dede Expeditions{% endblock %}
+
+{% block content %}
+{% include "website/partials/header.html" %}
+<main class="form-page"><section class="section warm"><div class="wrap form-shell"><div class="section-heading"><small class="eyebrow">DEDE EXPEDITIONS</small><h1>{{ form_title }}</h1><p>{{ form_description }}</p></div><form method="post" class="dede-form">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="form-field{% if field.errors %} has-error{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span>*</span>{% endif %}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}<button class="gradient-btn" type="submit">SEND REQUEST</button></form></div></section></main>
+{% include "website/partials/footer.html" %}
+{% endblock %}

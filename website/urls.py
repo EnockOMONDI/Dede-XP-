@@ -2,6 +2,7 @@ from django.urls import path
 
 from . import views
 from . import catalogue_views
+from inquiries import service_views
 
 urlpatterns = [
     path("", views.home, name="home"),
@@ -24,5 +25,9 @@ urlpatterns = [
     path("blog/", views.blog, name="blog"),
     path("faq/", views.faq, name="faq"),
     path("contact/", views.contact, name="contact"),
+    path("enquire/<slug:service_type>/", service_views.service_request, name="service_request"),
+    path("enquire/success/<slug:service_type>/", service_views.service_success, name="service_inquiry_success"),
+    path("newsletter/subscribe/", service_views.newsletter, name="newsletter_subscribe"),
+    path("newsletter/success/", service_views.newsletter_success, name="newsletter_success"),
     path("enquiry/success/", views.enquiry_success, name="enquiry_success"),
 ]
